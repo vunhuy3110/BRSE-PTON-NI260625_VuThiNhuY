@@ -1,15 +1,42 @@
+import java.util.Scanner;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
+    private static final Scanner sc = new Scanner(System.in);
+    private static final BookingDAO bookingDAO = new BookingDAO();
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        int choice;
+        do {
+            System.out.print("\n================= HOTEL BOOKING MANAGEMENT =================");
+            System.out.print("1. Danh sách tất cả phiếu đặt phòng");
+            System.out.print("2. Thêm mới phiếu đặt phòng");
+            System.out.print("3. Cập nhật thông tin phiếu đặt phòng");
+            System.out.print("4. Xóa phiếu đặt phòng");
+            System.out.print("5. Tìm kiếm phiếu đặt phòng theo loại phòng");
+            System.out.print("6. Tìm kiếm phiếu đặt phòng theo tên khách hàng");
+            System.out.print("7. Thoát");
+          choice = readInt("Enter your choice");
+          switch (choice){
+              case 1: viewAllBooking();
+              break;
+              case 2: addBooking();
+                  break;
+              case 3: updateBooking();
+                  break;
+              case 4: deleteBooking();
+                  break;
+              case 5: searchByRoom();
+                  break;
+              case 6: searchByCustomer();
+                  break;
+              case 7: System.out.println("Exiting");
+                  break;
+              default:
+                  System.out.println("Invalid choice. Try again");
+          }
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+
+
         }
     }
-}
